@@ -1,0 +1,72 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>再看一眼 · AIF-02</title>
+<style>
+*{box-sizing:border-box}body{background:#0b1722;color:#f5f9fd;font:clamp(16px,1.55vw,26px)/1.5 system-ui;margin:0 auto;width:92%;max-width:1600px}
+header,footer,nav{display:flex;align-items:center;justify-content:space-between;gap:.65em;flex-wrap:wrap}header{margin:3vh 0;color:#a5c3d2;font-size:.85em}strong{color:#ffce68}h1{font-size:1.8em;margin:0 0 .6em}h2{margin:0 0 .5em;font-size:1.1em}main{display:grid;grid-template-columns:1.85fr 1fr;gap:2vw;align-items:center}
+#map{position:relative;background:#384752;box-shadow:0 0 0 1px #4d6677;border-radius:10px;background-size:100% 100%}
+.car{position:absolute;border-radius:20%;background:linear-gradient(#182730 15%,#70909d 16% 30%,#223644 31% 69%,#70909d 70% 84%,#172835 85%);border:4px solid #102731}
+.mark{position:absolute;border:2px dashed #cfdfeb}.mark span{position:absolute;bottom:100%;background:#142633;color:white;padding:0 .35em;font-size:.82em}.mark.low span{bottom:auto;top:100%}
+button{background:#1e3546;border:1px solid #527283;border-radius:.45em;color:inherit;font:inherit;cursor:pointer;padding:.3em .8em}button:hover,button.active,.next{background:#77e2cd;color:#07282a}
+button:disabled{opacity:.4;cursor:default}footer{border-top:1px solid #355263;margin-top:4vh;padding:1em 0}p,small{color:#b6ced9}table{width:100%;border-collapse:collapse;font-size:.91em;font-variant-numeric:tabular-nums}td,th{text-align:right;padding:.3em;border-bottom:1px solid #304657}th:first-child,td:first-child{text-align:left}aside{overflow:auto;max-height:58vh}#stats{overflow:auto} [hidden]{display:none!important}@media(max-width:850px){main{display:block}aside{margin-top:1em;max-height:none}}
+</style>
+<header><span id="meta"></span><strong id="badge"></strong></header>
+<h1 id="title"></h1><main id="stage"><div id="map"></div><aside id="panel"></aside></main><section id="stats" hidden></section>
+<footer><small id="progress"></small><nav><button id="reset">重新投票</button><button id="back">上一步</button><button class="next" id="next">下一步 →</button></nav></footer>
+<script>
+const d=/*PAYLOAD*/;
+const el=id=>document.getElementById(id), map=el('map'), panel=el('panel'), stats=el('stats');
+const names={A:'直接询问',B:'长提示',C:'等权核验',D:'动态加权',E:'选择性复查',E_fixed:'固定复查',W:'仅区分度',R:'仅可靠度'};
+let step=0,vote=null;
+function add(root,tag,text,cls=''){let e=document.createElement(tag);e.textContent=text;e.className=cls;root.append(e);return e}
+function rect(b,cls){let [x,y,u,v]=b,e=add(map,'div','',cls);Object.assign(e.style,{left:100*x/d.w+'%',top:100*y/d.h+'%',width:100*(u-x)/d.w+'%',height:100*(v-y)/d.h+'%'});return e}
+function table(root,cols,rows){let t=add(root,'table','');[cols,...rows].forEach((a,i)=>{let tr=add(t,'tr','');a.forEach(s=>add(tr,i?'td':'th',s))})}
+const pct=n=>(n*100).toFixed(1)+'%';
+function render(){
+ panel.replaceChildren();map.replaceChildren();stats.replaceChildren();
+ el('stage').hidden=step===3;stats.hidden=step!==3;
+ el('badge').textContent=d.mock?'MOCK · 合成示意，非实验结果':'离线实测回放 · '+d.model;
+ el('meta').textContent='AIF-02   /   '+d.run+'   /   '+d.id;
+ el('title').textContent=[d.query,'只多看一眼，你会查哪里？','复查之后，答案变了吗？','同样多看一次，选区有用吗？'][step];
+ el('progress').textContent=(step+1)+' / 4　← → 翻页 · F 全屏';
+ el('back').disabled=!step;el('next').disabled=step===3;
+ map.style.aspectRatio=d.w+'/'+d.h;
+ if(d.image)map.style.backgroundImage='url('+d.image+')';
+ else rect([555,160,645,310],'car').style.borderColor='white';
+ d.boxes.forEach(c=>{
+  if(!d.image)rect(c.bbox,'car');
+  let box=rect(c.bbox,'mark'+(c.bbox[1]/d.h<.1?' low':''));
+  add(box,'span',c.label);
+  if(c.label===(step===0?vote:step===1?d.review[0]:d.predictions.E))box.style.border='4px solid #77e2cd';
+ });
+ if(step===0){
+  add(panel,'h2','请举手选号');add(panel,'p','主讲人点选多数票，暂不公布答案。');
+  let nav=add(panel,'nav','');[...d.boxes.map(c=>c.label),'无匹配'].forEach(k=>{
+    let btn=add(nav,'button',k,k===vote?'active':'');btn.onclick=()=>{vote=k;render()}
+  });
+ }else if(step===1){
+  add(panel,'h2','核验记录 · '+d.review[0]+' 号');
+  const i=d.boxes.findIndex(c=>c.label===d.review[0]);
+  table(panel,['条件','判断','权重'],d.conditions.map((s,j)=>[s,({match:'符合',mismatch:'不符',unknown:'未知'})[d.checks[i][j][0]],d.initial.weights[j].toFixed(2)]));
+  add(panel,'p','固定看 '+d.initial.order[0]+' 号，选择性复查看 '+d.review[0]+' 号。'+(d.review[1]===null?'没有额外疑点，沿用首选。':'重点核实「'+d.conditions[d.review[1]]+'」。'));
+ }else if(step===2){
+  rect(d.gt,'mark').style.border='3px dashed #ffce68';
+  add(panel,'h2','观众选择　'+(vote||'未投票'));
+  table(panel,['方法','选择'],['A','B','C','D','E_fixed','E'].map(k=>[names[k],d.predictions[k]]));
+  add(panel,'p','金色虚线为标注，青色实线为选择性复查的最终选择。');
+ }else if(!d.summary){
+  add(stats,'h2','排练结束 · 尚无实测统计');
+  add(stats,'p','正式汇报展示命中率、候选覆盖率、耗时及配对得失。请选择一个反例解释局限。');
+ }else{
+  const s=d.summary,p=s.paired;
+  add(stats,'h2','改对 '+p.gain+' 题　改错 '+p.loss+' 题　净变化 '+p.delta_pp.toFixed(1)+' 个百分点');
+  table(stats,['方法','题数','命中率','平均 IoU','秒/题','Token/题','无目标误报率'],Object.keys(names).map(k=>{
+    let x=s.full_eval[k];return [names[k],x.n,pct(x.acc),x.miou.toFixed(3),x.seconds?.toFixed(2)??'—',x.tokens?.toFixed(0)??'—',s.no_target[k]?pct(s.no_target[k].false_alarm):'—']
+  }));
+  add(stats,'p','候选覆盖率 '+pct(s.coverage)+'　配对差值 95% 区间（百分点） '+(p.ci95_pp?p.ci95_pp.map(x=>x.toFixed(1)).join(' 至 '):'无法估计')+'　— 表示未取得数据');
+ }
+}
+function move(n){step=Math.max(0,Math.min(3,step+n));render()}
+el('next').onclick=()=>move(1);el('back').onclick=()=>move(-1);el('reset').onclick=()=>{vote=null;step=0;render()};
+document.onkeydown=e=>{if(e.key==='ArrowRight')move(1);if(e.key==='ArrowLeft')move(-1);if(e.key.toLowerCase()==='f')document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()};
+render();
+</script></html>
