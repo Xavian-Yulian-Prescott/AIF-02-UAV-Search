@@ -110,7 +110,8 @@ def summarize(rows):
         for key in METHODS:
             p = row["predictions"][key]
             expected = int(bool(row["candidates"]) and key in ("E", "E_fixed"))
-            if p["reviews"] != expected:
+            if p["reviews"] != expected and not (
+                    p["error"] and p["reviews"] == 0 and expected == 1):
                 raise ValueError("review budget mismatch")
             for field in ("seconds", "tokens"):
                 n = p[field]

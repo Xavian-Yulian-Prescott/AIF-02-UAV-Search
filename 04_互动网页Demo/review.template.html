@@ -44,7 +44,8 @@ function render(){
     let btn=add(nav,'button',k,k===vote?'active':'');btn.onclick=()=>{vote=k;render()}
   });
  }else if(step===1){
-  add(panel,'h2','核验记录 · '+d.review[0]+' 号');
+  add(panel,'h2','直接选 '+d.predictions.A+'  ·  核验选 '+d.predictions.C);
+  add(panel,'p','再看一眼的候选：'+d.review[0]+' 号');
   const i=d.boxes.findIndex(c=>c.label===d.review[0]);
   table(panel,['条件','判断','权重'],d.conditions.map((s,j)=>[s,({match:'符合',mismatch:'不符',unknown:'未知'})[d.checks[i][j][0]],d.initial.weights[j].toFixed(2)]));
   add(panel,'p','固定看 '+d.initial.order[0]+' 号，选择性复查看 '+d.review[0]+' 号。'+(d.review[1]===null?'没有额外疑点，沿用首选。':'重点核实「'+d.conditions[d.review[1]]+'」。'));
