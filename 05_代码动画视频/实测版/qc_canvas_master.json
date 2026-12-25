@@ -1,0 +1,7 @@
+{
+  "engine": "canvas",
+  "mode": "master",
+  "fps": 60,
+  "frames": 5280,
+  "warnings": []
+}

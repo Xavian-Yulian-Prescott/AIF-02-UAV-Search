@@ -1,0 +1,7 @@
+qc_frames/
+audio/bgm.wav
+audio/sfx.wav
+audio/class_*.wav
+audio/mix.mp3
+*旁白版*.mp4
+node_modules/

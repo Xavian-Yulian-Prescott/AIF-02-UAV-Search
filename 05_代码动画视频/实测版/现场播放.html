@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>只多看一眼 · AIF-02 现场播放</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#07131f;color:#f5f6f4;font:16px "Microsoft YaHei",sans-serif;height:100dvh;display:grid;place-items:center}
+main{width:min(95vw,(100dvh - 184px)*16/9);min-width:300px}nav,header{display:flex;align-items:center;gap:8px;flex-wrap:wrap}header{padding-bottom:14px}h1{font-size:24px;letter-spacing:1px;margin:0 auto 0 0}h1 small{font:700 18px Consolas;color:#88ffdf;margin-right:22px}button{appearance:none;font:inherit;border:1px solid #344758;background:#102333;color:#e8f4f9;padding:7px 15px;border-radius:6px;cursor:pointer}button[aria-pressed=true],button:hover{color:#081623;background:#82ffde}button:disabled{opacity:.32;cursor:default}video{display:block;width:100%;aspect-ratio:16/9;background:#030912;margin-bottom:15px}video:fullscreen{height:100%;object-fit:contain;margin:0}p{font-size:14px;color:#b3c6d5;margin-bottom:0}strong{color:#82ffde}#full{margin-left:auto}#warning{color:#fff5ae}
+@media(max-width:880px){main{width:96vw}body{height:auto}button{font-size:13px;padding:6px}header{padding-top:12px}h1{font-size:18px}h1 small{font-size:14px;margin-right:8px}}
+</style>
+<main>
+<header><h1><small>AIF–02</small>只多看一眼</h1><button id="long" aria-pressed="true">完整演示 · 88 秒</button><button id="short" aria-pressed="false">课堂短版 · 55 秒</button></header>
+<video id="stage" preload="auto" src="只多看一眼_88s.mp4" controls playsinline></video>
+<nav><button id="start">播放</button><button data-at="0">1　弯道找车</button><button data-at="20">2　逐项核验</button><button data-at="40">3　两种复查</button><button data-at="56">4　黄色公交</button><button data-at="75">5　总体结果</button><button id="full">全屏　F</button></nav>
+<p><strong>空格</strong> 暂停或继续　 <strong>1–5</strong> 跳转章节　 <strong>← →</strong> 前后 5 秒　 <strong>F</strong> 全屏　 <strong>Esc</strong> 退出全屏　｜　中文字幕 · 现场口播</p>
+<p id="warning" role="status"></p>
+</main>
+<script>
+const $=id=>document.getElementById(id),v=$('stage'),all=Array.from(document.querySelectorAll('[data-at]'));
+function toggle(){if(v.paused)v.play().catch(e=>$('warning').textContent=e.message);else v.pause()}
+function full(){if(document.fullscreenElement)document.exitFullscreen();else v.requestFullscreen()}
+function select(d){
+ v.pause();v.src='只多看一眼_'+d+'s.mp4';v.load();
+ $('long').setAttribute('aria-pressed',d===88);$('short').setAttribute('aria-pressed',d===55);
+ all.forEach(b=>b.disabled=+b.dataset.at>=d);$('warning').textContent=''
+}
+$('long').onclick=()=>select(88);$('short').onclick=()=>select(55);$('start').onclick=toggle;$('full').onclick=full;
+v.onplay=()=>$('start').textContent='暂停';v.onpause=()=>$('start').textContent='播放';
+v.onerror=()=>$('warning').textContent='视频未能打开，请先把同目录的 MP4 和网页完整解压。';
+for(const b of all)b.onclick=()=>{v.currentTime=+b.dataset.at};
+document.addEventListener('keydown',e=>{
+ if(e.altKey||e.ctrlKey||e.metaKey)return;
+ const key=e.key.toLowerCase();
+ if(!['f',' ','1','2','3','4','5','arrowleft','arrowright'].includes(key))return;
+ e.preventDefault();e.stopPropagation();
+ if(key==='f')full();else if(key===' ')toggle();else if(+key)all[+key-1].click();else v.currentTime=Math.max(0,Math.min(v.duration,v.currentTime+(key==='arrowleft'?-5:5)))
+},true)
+</script></html>
