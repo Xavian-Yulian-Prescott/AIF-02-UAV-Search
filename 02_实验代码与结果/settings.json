@@ -1,0 +1,25 @@
+{
+  "config": {
+    "budget": "1_initial_full_plus_1_review_crop",
+    "code_version": "local-sha256:32878340e8d1",
+    "crop_size": 512,
+    "generator": "IDEA-Research/grounding-dino-base",
+    "prompts_version": "v2.0",
+    "resolution": "max_side_1280",
+    "retry_limit": 2,
+    "seed": 2026
+  },
+  "model_id": "Qwen/Qwen3-VL-32B-Instruct",
+  "run_id": "sf_qwen3vl32b_v2_20261225",
+  "detector": {
+    "box_threshold": 0.25,
+    "text_threshold": 0.25,
+    "nms_iou": 0.7,
+    "max_candidates": 20,
+    "input_max_side": 1024,
+    "precision": "bf16_autocast_cpu",
+    "coverage_mve30": 0.8,
+    "coverage_full_eval": 0.665
+  },
+  "format_repair": "C shape-correction retry<=3; evidence padding; null-string label; reliability coercion; conditions 2-8; error items rerun once"
+}
