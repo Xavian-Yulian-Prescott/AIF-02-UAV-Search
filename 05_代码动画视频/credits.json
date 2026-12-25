@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "status": "draft_editable_before_render",
+  "note": "渲染前可直接修改本文件中的所有职务与名称，无需改动动画源码。带 [待确认] 标记的条目请与队友核实具体模型名后替换。",
+  "title": "制作委员会",
+  "subtitle": "PRODUCTION COMMITTEE · ALL-AI WORKFLOW",
+  "intro_caption": "本片从数据清洗、实验评测、程序渲染到配乐与解说，全程由以下 AI 协作完成",
+  "members": [
+    {
+      "role": "总导演 / 项目总监",
+      "role_en": "CHIEF DIRECTOR & ORCHESTRATOR",
+      "credit": "Gemini 4 Neon",
+      "scope": "选题决策分析、全局架构统筹、协议审计、音画总设计与质量验收"
+    },
+    {
+      "role": "M1 数据与基准负责人",
+      "role_en": "DATA & BENCHMARK LEAD",
+      "credit": "Gemini 4 Neon",
+      "scope": "RefDrone × VisDrone 263 题无泄露留出基准构建与 QA 核验"
+    },
+    {
+      "role": "M2 云端实验负责人",
+      "role_en": "EXPERIMENT EXECUTION LEAD",
+      "credit": "Muse",
+      "scope": "233 题五组等预算对照推理调度、265 张局部裁剪与机理统计"
+    },
+    {
+      "role": "M3 / 协议升级架构师",
+      "role_en": "PROTOCOL & LITERATURE LEAD",
+      "credit": "GPT 6.3 Astra",
+      "scope": "v2 等预算复查协议、策略引擎、文献综述与计划书初稿"
+    },
+    {
+      "role": "M4 叙事与分镜编剧",
+      "role_en": "STORYBOARD & SCRIPT LEAD",
+      "credit": "[待确认：ANANLIULIU 所用模型]",
+      "scope": "课堂展示大纲、多时长口播底稿与视觉配色门控规范"
+    },
+    {
+      "role": "M5 / M6 互动网页与动画引擎总监",
+      "role_en": "WEB DEMO & MOTION ENGINE LEAD",
+      "credit": "GPT 6.3 Astra",
+      "scope": "三屏离线互动系统、1080p 60fps Canvas 虚拟相机引擎与三轨混音管线"
+    },
+    {
+      "role": "核心被测视觉大模型",
+      "role_en": "PRIMARY EVALUATED VLM",
+      "credit": "Qwen3-VL-32B-Instruct",
+      "scope": "233 张航拍图条件核验、高清局部复查与无目标拒识推理"
+    },
+    {
+      "role": "前端视觉检测引擎",
+      "role_en": "CANDIDATE DETECTOR",
+      "credit": "Grounding-DINO-Base",
+      "scope": "零真值多类别目标候选框生成（每图上限 20 框）"
+    },
+    {
+      "role": "原声配乐作曲",
+      "role_en": "ORIGINAL SCORE",
+      "credit": "Google Flow Music (Lyria 4)",
+      "scope": "210 秒 120 BPM 六幕定制纯器乐电影感原声配乐"
+    },
+    {
+      "role": "全片中文解说配音",
+      "role_en": "AI VOICE NARRATION",
+      "credit": "Gemini TTS (Google AI Studio) [若切备用则同步更新]",
+      "scope": "16 镜全 AI 中文科技纪录片旁白语音合成"
+    }
+  ],
+  "footer_supervision": {
+    "role": "人类发起人与最终裁决",
+    "role_en": "HUMAN INITIATION & FINAL REVIEW",
+    "credit": "西北工业大学人工智能学院 · AIF-02 项目组（2026）"
+  },
+  "closing_cta": "《只多看一眼，应该看哪里？》 · 接下来请进入离线互动系统亲自验证"
+}
