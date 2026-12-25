@@ -1,0 +1,19 @@
+## 模块交接回执｜M2-算法实现与公平对照实验
+- 完成时间：2026-12-26 01:28 +08:00
+- 执行者 / 认领成员：Muse 推理执行 + 主控审计验收与打标入库
+- 运行环境：`Qwen/Qwen3-VL-32B-Instruct`（OpenAI 兼容接口）+ `IDEA-Research/grounding-dino-base`；Python 校验复用 `policy.py` 与 `team.py`
+- 实际产出文件路径（相对仓库根目录）：
+  - `02_实验代码与结果/eval_results.json`（`schema_version=2`, `is_mock=false`, 233 条留出集完整实测 + `showcase_tag`）
+  - `02_实验代码与结果/mve30_results.json`（30 题开发集独立验收存档）
+  - `02_实验代码与结果/settings.json`（冻结配置）
+  - `02_实验代码与结果/candidates.json`（263 题 Grounding-DINO 候选框缓存）
+  - `02_实验代码与结果/crops/`（265 张 512×512 正方形复查裁剪图）
+  - `02_实验代码与结果/raw_logs/raw_log.jsonl`（脱敏运行日志，仅含 id/method/ok/seconds/tokens/reply_sha256）
+  - `02_实验代码与结果/EXPERIMENT_REPORT.md` 与 `HANDOFF_M2.md`
+- 核心结果摘要（实测，`is_mock=false`）：
+  - `run_id`: `sf_qwen3vl32b_v2_20261225`；候选覆盖率 `66.50%`（133/200）；
+  - `full_eval`(n=200) Acc@0.5：A `53.00%` / B `51.50%` / C `35.50%` / D `36.00%` / E `36.00%` / E_fixed `36.00%`（配对 `gain=0, loss=0, delta_pp=0.0, ci95_pp=[0.0, 0.0]`；169 题同选区、15 题异选区）；
+  - `no_target`(n=33) 正确拒答率：A `27.27%` → B/C/D/E `42.42%` → E_fixed `45.45%`（误报由 `72.73%` 降至 `51.52%`）。
+- 校验结果：密钥与敏感信息扫描 0 命中；233/233 条通过 `team.check_row`；`policy.summarize` 精确一致；265 张 `crops/` 0 缺失；14/14 仓库单测通过；不含任何费用账单信息。
+- 卡点与待总控协调项：无阻塞，已就绪放行 M5 灌真数、M6 v2 真实渲染与 M7 实践报告定稿。
+- 下游可直接接手的输入清单：M5 读取 `02_实验代码与结果/eval_results.json` + `crops/` 与 `01_数据与协议/thumbs/` 一键打包；M6 v2 读取 `s0030`（`opening_candidate`）及 `s0255`（`positive_case`）渲染真实航拍与裁剪动画；M7 读取 `EXPERIMENT_REPORT.md`、`eval_results.json` 与 `01_数据与协议/DATA_CARD.md` 撰写实践报告定稿。
