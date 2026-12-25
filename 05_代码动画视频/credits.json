@@ -57,13 +57,13 @@
     {
       "role": "原声配乐作曲",
       "role_en": "ORIGINAL SCORE",
-      "credit": "Google Flow Music (Lyria 4)",
+      "credit": "《Precision Matrix》 · Google Flow Music (Lyria 4)",
       "scope": "210 秒 120 BPM 六幕定制纯器乐电影感原声配乐"
     },
     {
       "role": "全片中文解说配音",
       "role_en": "AI VOICE NARRATION",
-      "credit": "CosyVoice2-0.5B (SiliconFlow)",
+      "credit": "Eleven v4 (ElevenLabs · Shan Shan)",
       "scope": "16 镜全 AI 中文科技纪录片旁白语音合成"
     }
   ],
