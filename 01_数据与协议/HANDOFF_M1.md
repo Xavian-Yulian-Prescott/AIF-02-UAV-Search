@@ -1,0 +1,39 @@
+## 模块交接回执｜M1-数据获取与评测基准构建
+- 完成时间：2026-12-25 21:01 +08:00
+- 执行者 / 认领成员：待认领成员填写（本机辅助执行，未代提交远端）
+- 运行环境：本机 Windows（Python 3.13.14、Pillow 13.0.0、curl 8.0 / urllib 并行 Range 下载；Git 分支 `feat/m1-dataset`）
+- 实际产出文件路径（相对仓库根目录）：
+  - `01_数据与协议/dataset_manifest.json`（0.33 MB，SHA256 `474e0775ac6eb6b6a361364d3c949b9cf7233f1be485d8f46f114f11dd5f757a`）
+  - `01_数据与协议/build_subset.py`（51.2 KB，固定种子 `2026`，内含全部 263 条人工核对的 `QUERY_ZH` 翻译映射）
+  - `01_数据与协议/DATA_CARD.md`（来源链接、版本/commit、许可核验、原始全量规模、过滤与分层规则、已知局限与复现命令）
+  - `01_数据与协议/images/`（263 张原始未重编码 VisDrone JPEG，43.89 MB，中性编号 `i0001.jpg`–`i0263.jpg`）
+  - `01_数据与协议/thumbs/`（263 张轻量预览图，宽 ≤ 1280px，JPEG 质量 80，39.15 MB，中性编号 `i0001.jpg`–`i0263.jpg`）
+  - `01_数据与协议/qa_gt_preview/`（18 张叠加金框与中英文题面的 QA 抽检图，3.27 MB，覆盖全部集合与分层及 4 张无目标图）
+  - `01_数据与协议/HANDOFF_M1.md`
+  - 大体积原始下载置于 `.gitignore` 已忽略的 `01_数据与协议/raw_downloads/`（3 份 MDETR JSON + 2 份 VisDrone2019-DET zip），未进入 Git 暂存区。
+- 核心结果摘要（实测统计，非 Mock）：
+  - 核实 RefDrone（`sunzc-sunny/RefDrone`，commit `ac85a66e1731c3f06749b475a19f5fb25e2622cc`，CC BY 4.0）原始全量规模：17,882 条描述、8,536 张唯一原图、64,403 条标注记录（`train` 13,022 / `val` 1,428 / `test` 3,432）；确认顶层键为 `annotations`、实际 `category_id` 为 1 起始 VisDrone 类别编号（与顶层 `categories` 的 0 起始编号差 1）。
+  - 核实 VisDrone2019-DET（`val` 548 张、`test-dev` 1,610 张，经 `ultralytics/assets v0.0.0` 公开镜像获取）：`val` 534/534 与 `test` 1,595/1,595 引用原图均解码通过、宽高零误差；单目标框 `val` 439/439、`test` 1,148/1,148 在 `IoU≥0.9` 下精确匹配原始 VisDrone GT。
+  - 构建基准总数 **263 条样本 / 263 张互不重复原图**（`source_image` 跨集合严格零重叠，每图仅取 1 条描述；全部采用中性打乱编号 `s0001`–`s0263` 与 `images/i0001.jpg`–`images/i0263.jpg`）：
+    - `mve_30`（取自 `val`，30 条）：`fine_attribute` 10（部件/特征 8、纯颜色 2）、`spatial_relation` 10、`multi_distractor` 10；事后尺度 `small` 5 / `medium` 15 / `large` 10，遮挡 `0` 21 / `1` 8 / `2` 1。
+    - `full_eval`（取自 `test`，200 条）：`fine_attribute` 50（部件/特征 10、纯颜色 40）、`spatial_relation` 50、`composite` 50、`multi_distractor` 50；事后尺度 `small` 35 / `medium` 125 / `large` 40，遮挡 `0` 151 / `1` 45 / `2` 4。
+    - `no_target`（取自 `test`，33 条原生 `empty=true` 单数表述，`gt_bbox: null`）：在排除空描述（`val` 7 条）与复数主语空标注（`test` 110 条）及保持每图 1 条后，如实取全部 33 张唯一原图（目标区间 30–50）。
+  - 排除计数（未混入评测集）：`val` 多目标 982、复数单目标 321、空描述无目标 7；`test` 多目标 2,128、复数单目标 393、复数无目标 110。
+- 校验结果（文件完整性 / JSON 格式校验 / 截图防重叠校验 / 无密钥与私有数据确认）：
+  - 5 份原始文件 SHA256 与官方 LFS OID / 实测下载完整包核验一致；2 份 zip 经完整 `zipfile.testzip()` CRC 通过。
+  - `dataset_manifest.json` 通过 UTF-8 JSON 解析与严格 `allow_nan=False` 校验，符合 v2 契约。
+  - 263 张导出图像逐张解码通过、宽高零偏差；全部非空 `gt_bbox` 满足 `0 <= x1 < x2 <= img_width` 且 `0 <= y1 < y2 <= img_height`；全部 `thumbs/` 宽度 ≤ 1280px；中性编号正则核查零泄露。
+  - 直接运行 `02_实验代码与结果/policy.py` 的 `validate_splits()`：**通过**。
+  - 直接运行 `02_实验代码与结果/team.py` 的 `assignments(..., 3)`：成功切出 78 / 78 / 77 共 233 条盲测任务，确认任务项不含任何真值、划分、类别、中文译文或原始文件名。
+  - 运行 `python -m unittest discover -s "02_实验代码与结果" -p "test_*.py"`：**14/14 通过**。
+  - 目检 `qa_gt_preview/` 全部 18 张抽检图（正样本 14 张 + 无目标 4 张）：金框与目标严格对齐，底部 4 行说明栏无文字截断或遮挡；4 张无目标图均确认无符合描述的目标。
+  - 无密钥、无个人隐私汇总、无未授权私有标注；未修改 `01_数据与协议/` 以外任何文件。
+- 卡点与待总控协调项：
+  - **VisDrone 许可核实提示**：官方 `VisDrone/VisDrone-Dataset` 仓库不含独立 `LICENSE` 文件（HTTP 404）；目前仅限课程非商业教学与研究使用，若需公开发布衍生图像包需向原团队另行确认条款。
+  - **原生 RefDrone 标注噪声记录（已保留原样，供 M2 分析）**：`mve_30` 目检发现 `val:1114`（描述为工程车辆但 GT 框落在挖掘机旁自行车）与 `val:1283`（道路边装满水果的平板货车被表述为小摊位）；`full_eval` 含 1 例 3 词修饰复数边界样例 `test:2967`（`The black and blue buses in the image.`）及若干夜间暗光遮挡题（如 `s0237`）。按预登记规则未做主观删改，均已写入 `DATA_CARD.md`。
+  - **仓库体积提示**：`images/`（43.89 MB）+ `thumbs/`（39.15 MB）共约 83.04 MB；若需减轻 Git 仓库体积，请总控确认是否仅提交 `dataset_manifest.json` + `thumbs/` + `qa_gt_preview/` 或采用 Git LFS 管理 `images/`。当前文件已全部落盘于 `01_数据与协议/`，尚未执行 `git commit`/`git push`，交由成员核验后提交分支并发起 PR。
+- 下游可直接接手的输入清单：
+  - M2 开发验收：`01_数据与协议/dataset_manifest.json` 中 `split == "mve_30"` 的 30 条样本及对应 `images/`。
+  - M2 冻结测试与分片：`01_数据与协议/dataset_manifest.json` 中 `split != "mve_30"` 的 233 条留出样本（`full_eval` 200 + `no_target` 33），可直接输入 `02_实验代码与结果/team.py`。
+  - M5 离线网页打包：`01_数据与协议/dataset_manifest.json` + `01_数据与协议/thumbs/`（与 `build_review.py` 路径约定完全兼容）。
+  - M3 / M7 报告撰写：`01_数据与协议/DATA_CARD.md`（来源、许可、全量统计、分层分布与局限）。
