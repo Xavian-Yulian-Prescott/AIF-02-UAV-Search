@@ -1,0 +1,22 @@
+<!doctype html><html lang="zh"><meta charset="utf-8">
+<title>只多看一眼 · AIF-02 / 03</title>
+<style>*{box-sizing:border-box}body{background:#07131b;color:#cfe6ea;display:grid;place-content:center;margin:0;height:100vh;font:18px "Microsoft YaHei",sans-serif}canvas{width:min(100vw,(100vh - 72px)*16/9);height:auto}nav{display:flex;gap:20px;align-items:center;padding:10px 16px}button{background:#77e2cd;color:#07131b;border:0;padding:8px 24px;border-radius:8px;font:inherit}input{flex:1;accent-color:#77e2cd}</style>
+<canvas id="film" width="1920" height="1080"></canvas>
+<nav><button id="play">播放</button><input id="bar" aria-label="进度" type="range" min="0" max="88" step=".001" value="0"><output id="timer"></output><button id="full">全屏</button></nav>
+<audio preload="auto" src="audio/mix.wav"></audio>
+<script id="draw">/*DRAW*/</script>
+<script id="clip" type="application/json">/*CLIP*/</script>
+<script>
+const [data,grid]=JSON.parse(document.getElementById('clip').textContent),a=document.querySelector('audio'),stage=document.querySelector('canvas'),button=document.getElementById('play'),slider=document.getElementById('bar');
+window.ready=Promise.all(data.images.map(src=>new Promise((ok,no)=>{const i=new Image;i.onload=()=>ok(i);i.onerror=no;i.src=src}))).then(imgs=>{
+const draw=makeFilm(stage,(w,h)=>Object.assign(document.createElement('canvas'),{width:w,height:h}),imgs,data,grid);
+window.seekTo=t=>{slider.value=t;document.getElementById('timer').textContent=(+t).toFixed(2)+' / 88';return draw(+t)};
+seekTo(0);
+function loop(){seekTo(a.currentTime);if(!a.paused)requestAnimationFrame(loop)}
+a.onplay=()=>{button.textContent='暂停';loop()};a.onpause=()=>button.textContent='播放';
+button.onclick=()=>{if(a.paused)a.play();else a.pause()};
+slider.oninput=()=>{a.currentTime=+slider.value;seekTo(a.currentTime)};
+document.getElementById('full').onclick=()=>stage.requestFullscreen();
+document.onkeydown=e=>{if(e.code==='Space'){e.preventDefault();button.click()}if(e.key.toLowerCase()==='f')stage.requestFullscreen()};
+});
+</script></html>

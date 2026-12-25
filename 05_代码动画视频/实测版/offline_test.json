@@ -1,0 +1,11 @@
+{
+  "browser": "Edge offline / 1280x720",
+  "at": {
+    "ended": true,
+    "duration": 88,
+    "stalls": 0,
+    "dropped": 0
+  },
+  "err": [],
+  "checks": []
+}

@@ -1,0 +1,94 @@
+{
+  "88": {
+    "streams": [
+      {
+        "codec_name": "h264",
+        "width": 1920,
+        "height": 1080,
+        "pix_fmt": "yuv420p",
+        "color_space": "bt709",
+        "r_frame_rate": "60/1",
+        "duration": "88.000000",
+        "nb_frames": "5280"
+      },
+      {
+        "codec_name": "aac",
+        "sample_rate": "48000",
+        "channels": 2,
+        "r_frame_rate": "0/0",
+        "duration": "88.000000",
+        "nb_frames": "4126"
+      }
+    ],
+    "frames_compared": 5280,
+    "near_static_max_s": 1.2,
+    "near_static_start_s": 60.833,
+    "audio_lag_samples": {
+      "0": 0,
+      "2": 0,
+      "8": 0,
+      "12": 0,
+      "20": 0,
+      "24": 0,
+      "34": 0,
+      "40": 0,
+      "42": 0,
+      "46.5": 0,
+      "50.5": 0,
+      "53": 0,
+      "54": 0,
+      "56": 0,
+      "60": 0,
+      "66": 0,
+      "69": 0,
+      "73": 0,
+      "78": 0,
+      "80": 0,
+      "86": 0
+    }
+  },
+  "55": {
+    "streams": [
+      {
+        "codec_name": "h264",
+        "width": 1920,
+        "height": 1080,
+        "pix_fmt": "yuv420p",
+        "color_space": "bt709",
+        "r_frame_rate": "60/1",
+        "duration": "55.000000",
+        "nb_frames": "3300"
+      },
+      {
+        "codec_name": "aac",
+        "sample_rate": "48000",
+        "channels": 2,
+        "r_frame_rate": "0/0",
+        "duration": "55.000000",
+        "nb_frames": "2580"
+      }
+    ],
+    "frames_compared": 3300,
+    "near_static_max_s": 0.567,
+    "near_static_start_s": 31.067,
+    "audio_lag_samples": {
+      "0": 0,
+      "2": 0,
+      "8": 0,
+      "12": 0,
+      "20": 0,
+      "24": 0,
+      "34": 0,
+      "40": 0,
+      "42": 0,
+      "46.5": 0,
+      "50.5": 0,
+      "53": 0,
+      "54": 0
+    }
+  },
+  "shots": 29,
+  "events": 53,
+  "beats": 176,
+  "motion_method": "1728x756 at (96,186) scaled to 320x140. Mean absolute gray difference < 0.015 per frame."
+}
