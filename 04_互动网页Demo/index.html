@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>航拍目标搜索 · AIF-02</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="deck">
+    <header>
+      <div class="brand">
+        <svg viewBox="0 0 48 48" width="46" height="46" aria-hidden="true">
+          <rect width="48" height="48" rx="13" fill="#006f70"/>
+          <g stroke="#fff" stroke-linecap="round" fill="none">
+            <path d="m14 14 20 20m0-20L14 34" stroke-width="3.4"/>
+            <g stroke-width="2.3"><circle cx="14" cy="14" r="5.7"/><circle cx="34" cy="14" r="5.7"/><circle cx="14" cy="34" r="5.7"/><circle cx="34" cy="34" r="5.7"/></g>
+          </g>
+          <circle cx="24" cy="24" r="6" fill="white"/><circle cx="24" cy="24" r="3.1" fill="#006f70"/>
+        </svg>
+        航拍目标搜索 <span class="code">AIF-02</span>
+      </div>
+      <nav id="nav" aria-label="演示页面"></nav>
+      <div class="tools"><strong id="badge">未加载数据</strong><button id="full" aria-label="全屏" title="全屏 (F)"></button></div>
+    </header>
+    <main id="screen"><p class="fatal">无法加载演示。请检查 app.js 和 data_bundle.js。</p></main>
+    <footer>
+      <div class="shortcuts"><kbd>←</kbd><kbd>→</kbd> 切屏 <kbd>Space</kbd> 步进 <kbd>F</kbd> 全屏</div>
+      <div class="run"><span id="mode"></span><span id="run"></span></div>
+    </footer>
+    <div id="toast" role="status" hidden></div>
+    <section id="zoom" aria-label="放大查看" role="dialog" aria-modal="true" hidden></section>
+  </div>
+  <script src="data_bundle.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
