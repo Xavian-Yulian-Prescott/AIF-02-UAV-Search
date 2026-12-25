@@ -22,7 +22,7 @@ FIELDS = ("id", "source_image", "split", "category", "img_width", "img_height",
 CONFIG = ("resolution", "budget", "crop_size", "code_version", "generator",
           "prompts_version", "seed", "retry_limit")
 SENSITIVE = re.compile(r"(?i)(?:api[_-]?key|password|authorization|bearer\s+|"
-                       r"access[_-]?token|secret[_-]?key|sk-[\w-]{16,}|[a-z]:[\\/]|/home/|/Users/)")
+                       r"access[_-]?token|secret[_-]?key|sk-[\w-]{16,}|(?<![a-z])[a-z]:[\\/](?!/)|/home/|/Users/)")
 
 
 def require(condition, message):
