@@ -1,0 +1,181 @@
+<!doctype html><html lang="zh"><meta charset="utf-8"><title>只多看一眼 · AIF 02</title>
+<style>*{box-sizing:border-box}body{margin:0;background:#08121b;color:white;display:grid;place-content:center;min-height:100vh;font:16px system-ui}canvas{width:min(100vw,calc((100vh - 64px)*16/9));display:block}section{display:flex;align-items:center;gap:18px;padding:10px}input{flex:1;accent-color:#77e2cd}button{background:#77e2cd;padding:8px 20px;border:none;border-radius:6px;cursor:pointer}</style>
+<canvas width="1920" height="1080"></canvas><section><button>播放</button><input aria-label="时间" type="range" min="0" max="55" step=".01" value="0"><output></output></section>
+<script id="film">
+const timeline=/*TIME*/[{"id":"S1","start":0,"end":5,"line":"同一张航拍图、同一条描述，先看这两个。","title":"只多看一眼，你会看哪里？","beats":[{"at":0,"name":"原图"},{"at":1,"name":"描述"},{"at":2,"name":"同图"},{"at":3,"name":"候选"},{"at":4,"name":"聚焦"}]},{"id":"S2","start":5,"end":9,"line":"候选 3 号和 1 号最像，先只盯这两个。","title":"锁定两个相似候选","beats":[{"at":5,"name":"首框"},{"at":6,"name":"次框"},{"at":7,"name":"收窄"},{"at":8,"name":"名次"}]},{"id":"S3","start":9,"end":14,"line":"把描述的‘主体—参照物’连起来。","title":"把目标与参照物连起来","beats":[{"at":9,"name":"主体"},{"at":10,"name":"连线"},{"at":11,"name":"参照"},{"at":12,"name":"关系"},{"at":13,"name":"绑定"}]},{"id":"S4","start":14,"end":18,"line":"条件拆成两条，逐条来看。","title":"拆成可以核验的条件","beats":[{"at":14,"name":"首项"},{"at":15,"name":"次项"},{"at":16,"name":"对象"},{"at":17,"name":"核验"}]},{"id":"S5","start":18,"end":23,"line":"第一个候选：这条对得上，这条对不上。","title":"先看第一行证据","beats":[{"at":18,"name":"候选"},{"at":19,"name":"条件"},{"at":20,"name":"判断"},{"at":21,"name":"次项"},{"at":22,"name":"可靠度"}]},{"id":"S6","start":23,"end":29,"line":"第二个候选这里看不清，先记未知——它就是疑点。","title":"看不清，保留未知","beats":[{"at":23,"name":"候选"},{"at":24,"name":"未知"},{"at":25,"name":"条件"},{"at":26,"name":"可见度"},{"at":27,"name":"疑点"},{"at":28,"name":"复核"}]},{"id":"S7","start":29,"end":34,"line":"给这条又杂又关键的条件加一点权重。","title":"哪些条件更有区分度？","beats":[{"at":29,"name":"列"},{"at":30,"name":"正反"},{"at":31,"name":"比例"},{"at":32,"name":"填充"},{"at":33,"name":"权重"}]},{"id":"S8","start":34,"end":39,"line":"同样证据，等权 vs 动态加权，名次变了一次。","title":"同一份证据，两种排序","beats":[{"at":34,"name":"等权"},{"at":35,"name":"原序"},{"at":36,"name":"可靠度"},{"at":37,"name":"加权"},{"at":38,"name":"新序"}]},{"id":"S9","start":39,"end":45,"line":"固定方法，只回看排第一这个的中心邻域。","title":"固定复查第一名","beats":[{"at":39,"name":"首名"},{"at":40,"name":"中心"},{"at":41,"name":"放大"},{"at":42,"name":"区域"},{"at":43,"name":"复核"},{"at":44,"name":"记录"}]},{"id":"S10","start":45,"end":50,"line":"选择性方法，看刚才那个疑点——同样只多看一次。","title":"把机会留给疑点","beats":[{"at":45,"name":"选区"},{"at":46,"name":"裁剪"},{"at":47,"name":"疑点"},{"at":48,"name":"变化"},{"at":49,"name":"预算"}]},{"id":"S11","start":50,"end":55,"line":"两个决定就此定下，回到网页对照标注。","title":"看哪里，和选谁","beats":[{"at":50,"name":"固定"},{"at":51,"name":"决定"},{"at":52,"name":"选择"},{"at":53,"name":"决定"},{"at":54,"name":"回放"}]}]/*ENDTIME*/;
+const D=/*DATA*/{"is_mock":true,"query":"找出停在白车旁边的黑色汽车","conditions":["黑色车身","紧邻白车"],"candidates":[{"label":"1","bbox":[186,71,294,265]},{"label":"2","bbox":[186,450,294,644]},{"label":"3","bbox":[766,71,874,265]},{"label":"4","bbox":[766,450,874,644]}],"width":1120,"height":714,"checks":[[["unknown",0],["match",0.5]],[["mismatch",1],["match",1]],[["match",1],["mismatch",0.5]],[["mismatch",1],["match",1]]],"C":["1","3","2","4"],"D":["3","1","2","4"],"weights":[1.8888888888888888,1.75],"j":0,"ref":[420,168],"reviews":[{"label":"3","final":"1","j":1,"before":"mismatch","after":"mismatch","note":"固定看首位"},{"label":"1","final":"1","j":0,"before":"unknown","after":"match","note":"车身颜色尚不明确"}]}/*ENDDATA*/;
+const W=1920,H=1080, ink='#f5f9fd',muted='#adc1d0',aqua='#77e2cd',gray='#8a99a6',amber='#f5b642',panel='#142633',bg='#0b1722';
+let ctx,photo,crops=[],errors=[];
+const clamp=v=>Math.min(1,Math.max(0,v)),ease=v=>1-(1-clamp(v))**3;
+function rect(x,y,w,h,c,r=0){ctx.fillStyle=c;ctx.beginPath();ctx.roundRect(x,y,w,h,r);ctx.fill()}
+function edge(x,y,w,h,c,l=3){ctx.strokeStyle=c;ctx.lineWidth=l;ctx.strokeRect(x,y,w,h)}
+function path(points,c,w=3){ctx.beginPath();points.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.strokeStyle=c;ctx.lineWidth=w;ctx.stroke()}
+function txt(s,x,y,size=22,color=ink,max=560,bold=500,align='left'){
+ s=String(s);ctx.font=bold+' '+size+'px "Microsoft YaHei", "Noto Sans CJK SC", sans-serif';
+ let width=ctx.measureText(s).width;
+ if(width>max){errors.push('过长 '+s);while(s.length&&ctx.measureText(s+'…').width>max)s=s.slice(0,-1);s+='…'}
+ ctx.fillStyle=color;ctx.textBaseline='middle';ctx.textAlign=align;ctx.fillText(s,x,y)
+}
+function scene(make){
+ let c=make(1120,714);ctx=c.getContext('2d');let seed=42;
+ function rand(){seed=(seed*16807)%2147483647;return seed/2147483647}
+ rect(0,0,1120,714,'#54646a');
+ for(let i=0;i<17000;i++)rect(rand()*1120,rand()*714,rand()*4+1,1,rand()>.5?'#ffffff12':'#00000017');
+ for(let y of [43,427]){
+  for(let x=150;x<1060;x+=180)rect(x,y,4,242,'#d2dacd');
+  rect(150,y,900,4,'#d2dacd');
+  for(let x=198;x<1050;x+=180)rect(x,y+15,90,10,'#283940',3)
+ }
+ for(let x=120;x<1100;x+=86)rect(x,354,44,4,'#d6d8c3');
+ for(let x of [360,850])path([[x,313],[x+32,326],[x,339]],'#d6d8c3',7)
+ function car(x,y,color){
+  ctx.save();ctx.translate(x,y);
+  rect(-37,-72,96,177,'#0b152575',22);rect(-46,-88,92,176,'#1d292e',21);
+  rect(-44,-86,88,171,color,18);rect(-39,-54,78,110,'#162835',13);
+  rect(-31,-29,62,67,color,9);rect(-28,-27,4,60,'#ffffff45',2);
+  path([[-36,-42],[-20,-52],[23,-52]],'#789296',3);
+  for(let k of [-1,1]){rect(k*28-8,-80,16,6,'#f7f6dd',3);rect(k*28-9,76,18,5,'#d16755',2);rect(k*45-6,-28,12,9,color,3)}
+  ctx.restore()
+ }
+ car(240,168,'#242d38');car(420,168,'#e2e7df');car(820,168,'#222c34');
+ car(240,547,'#bc7656');car(420,547,'#f5f2e8');car(640,547,'#e4e7dc');car(820,547,'#6993ab');
+ for(let [x,w] of [[0,122],[1070,50]]){rect(x,0,w,714,'#b5beb0');rect(x+7,0,w-14,714,'#435c4e')}
+ for(let [x,y] of [[44,70],[36,242],[36,478],[44,651],[1100,332],[1090,46],[1100,630]]){
+  rect(x-60,y-45,155,155,'#08182155',77);
+  for(let i=0;i<165;i++){let t=rand()*6.28,d=rand()*72,r=8+rand()*22;
+  rect(x+Math.cos(t)*d-r,y+Math.sin(t)*d-r,2*r,2*r,['#426557','#5c805f','#76966b','#315749'][i%4],r)}
+ }
+ return c
+}
+function init(canvas,make,images){ctx=canvas.getContext('2d');photo=images[0]||scene(make);ctx=canvas.getContext('2d');crops=images.slice(1)}
+const box=id=>D.candidates.find(c=>c.label===id).bbox;
+const cell=(id,j)=>D.checks[D.candidates.findIndex(c=>c.label===id)][j];
+const word={match:'符合',mismatch:'不符',unknown:'未知'};
+function icon(state,x,y){let c={match:'#4ade80',mismatch:'#ff6b6b',unknown:amber}[state];
+ if(state==='unknown')txt('?',x,y,30,c,44,700,'center');
+ else if(state==='match')path([[x-11,y],[x-3,y+8],[x+12,y-10]],c,4);
+ else for(let s of [-1,1])path([[x-9,y-9*s],[x+9,y+9*s]],c,4)
+}
+function frame(time){
+ errors=[];let t=Math.min(timeline.at(-1).end-.0001,Math.max(0,time)),k=timeline.findIndex(r=>t<r.end),r=timeline[k],s=k+1,u=t-r.start;
+ let beat=n=>ease((t-(r.beats[n]?.at??Infinity))/.4),b=r.beats.filter(h=>h.at<=t).length-1;
+ let [first,second]=D.D,ids=[first,second],fixed=D.reviews[0],sel=D.reviews[1];
+ rect(0,0,W,H,bg);txt('AIF   /   02      +      UAV  SEARCH',72,81,19,aqua,450,700);
+ txt(r.title,72,139,44,ink,1130,700);
+ rect(1398,65,450,48,D.is_mock?'#652b34':panel,9);
+ txt(D.is_mock?'MOCK  合成示意，非实验结果':'离线真实推理记录 · '+D.model,1623,89,20,D.is_mock?'#ffd9da':aqua,430,600,'center');
+ txt('0:'+String(Math.floor(t)).padStart(2,'0')+'   /   0:55',1848,149,20,muted,300,500,'right');
+ for(let j=0;j<11;j++)rect(1224+39*j,145,32,6,j<=k?aqua:'#2b4254',3);
+ rect(72,194,1120,714,panel,12);rect(1224,194,624,714,panel,12);
+ let z=Math.min(1120/D.width,714/D.height),ox=632-D.width*z/2,oy=551-D.height*z/2;
+ let boxes=D.candidates.map(c=>{let [x,y,X,Y]=c.bbox;return [ox+x*z,oy+y*z,(X-x)*z,(Y-y)*z]});
+ if(s<9||s===11){
+ ctx.save();ctx.globalAlpha=s===1?.15+.85*ease(u/.6):1;
+ ctx.drawImage(photo,ox,oy,D.width*z,D.height*z);ctx.restore();
+ let labels=[],overlap=(p,q)=>p[0]<q[0]+q[2]+4&&p[0]+p[2]+4>q[0]&&p[1]<q[1]+q[3]+4&&p[1]+p[3]+4>q[1];
+ D.candidates.forEach((c,i)=>{
+ let [x,y,w,h]=boxes[i],m=ids.indexOf(c.label);
+ let active=s===11?D.reviews.some((v,j)=>v.final===c.label&&b>=j*2+1):s===1?false:s===2?m>=0&&b>=m:s===5?m===0:s===6?m===1:m>=0;
+ let color=active?aqua:gray;
+ ctx.save();ctx.globalAlpha=s===1?beat(2):m<0&&s<11?.35:1;
+ edge(x,y,w,h,'#07131e90',6);edge(x,y,w,h,color,active?(s===2?2.5+1.5*beat(m):4):2.5);
+ let p=[[x,y-45],[x,y+h+7],[x+w+7,y],[x-61,y],[x+w-54,y-45],[x+w-54,y+h+7]].map(v=>[...v,54,37]).find(q=>q[0]>=74&&q[1]>=195&&q[0]<=1136&&q[1]<=870&&![...boxes,...labels].some(l=>overlap(q,l)));
+ if(p){labels.push(p);rect(...p,'#0b1722f5',5);txt(c.label,p[0]+27,p[1]+18,23,color,50,700,'center')}else errors.push('编号无空位 '+c.label);
+ ctx.restore()
+ });
+ if(s===3&&D.ref&&b>=1){
+ let [x,y,w,h]=boxes[D.candidates.findIndex(c=>c.label===second)],X=ox+D.ref[0]*z,Y=oy+D.ref[1]*z;
+ let a=x+w+5,v=y+h/2,f=ease((u-1)/.8);path([[a,v],[a+(X-a)*f,v+(Y-v)*f]],aqua,3);
+ if(b>=2)edge(X-49,Y-96,98,192,aqua,3)
+ }
+ }else{
+ let same=fixed.label===sel.label;
+ D.reviews.forEach((v,i)=>{
+ if(i&&s===9)return;
+ let x=96+i*548,y=315;txt(i?'E   /   选择性复查':'E_fixed   /   固定复查',x,259,28,i?aqua:ink,508,600);
+ if(i&&same){txt('同一处，复用左侧观察',x,540,26,muted,480);return}
+ let f=ease(((s===9||i)?u:10)/.9),size=340+f*170;
+ let [a,j,A,J]=box(v.label),cx=(a+A)/2,cy=(j+J)/2;
+ ctx.save();ctx.globalAlpha=f;
+ if(D.is_mock)ctx.drawImage(photo,cx-160,cy-160,320,320,x+(510-size)/2,y+(510-size)/2,size,size);
+ else ctx.drawImage(crops[i],x+(510-size)/2,y+(510-size)/2,size,size);
+ edge(x,y,510,510,i?aqua:gray);ctx.restore();
+ txt('观察位置   /   '+v.label+' 号',x,866,22,muted,488)
+ });
+ if(s===9)txt('另一处会更有用吗？',895,560,28,muted,480,500,'center')
+ }
+ const X=1264;
+ function item(n,y,title,value,color=aqua){
+ if(!beat(n))return;ctx.save();ctx.globalAlpha=beat(n);rect(X,y,544,79,'#20394b',10);
+ txt(title,X+20,y+40,22,ink,310);txt(value,X+522,y+40,24,color,190,700,'right');ctx.restore()
+ }
+ txt(s.toString().padStart(2,'0')+'    /    '+['题面','候选','关系','条件','证据','疑点','区分度','排序','观察一','观察二','输出'][k],X,245,20,aqua,530,700);
+ let q=D.query;for(let i=0;i<2;i++)txt(q.slice(i*19,i*19+19),X,307+i*40-(s===1?20*(1-beat(0)):0),27,ink,546,600);
+ if(q.length>38)errors.push('题面过长');
+ rect(X,390,544,2,'#335064');
+ if(s<=4){
+ let rows=[
+ [['输入','静态航拍图'],['任务','按描述定位'],['候选范围',D.candidates.length+' 个编号'],['重点','前两名']],
+ [['首位候选',first+' 号'],['另一候选',second+' 号'],['其余候选','暂时淡化'],['排序依据','初始加权']],
+ [['主体',D.conditions[0]],['检查','位置关系'],['线索',D.conditions[1]],['判断对象','同一候选']],
+ [['条件  /  01',D.conditions[0]],['条件  /  02',D.conditions[1]],['对象','逐个候选'],['下一步','核验证据']]
+ ][k];rows.forEach(([a,v],i)=>item(i+(s===1?1:0),434+101*i,a,v))
+ }else if(s<=6){
+ let id=ids[s-5];txt('候选  '+id+' 号',X,450,30,aqua,520,700);
+ D.conditions.slice(0,2).forEach((c,j)=>{
+ let y=505+j*110,[st,rel]=cell(id,j);
+ if(b<1+j)return;rect(X,y,544,91,'#20394b',8);
+ txt(c,X+18,y+44,22,ink,254);
+ if(b>=j+2){icon(st,X+303,y+45);txt(word[st],X+337,y+44,22,ink,78)}
+ if(b>=4)txt('× '+rel,X+518,y+44,22,muted,92,600,'right');
+ if(s===6&&st==='unknown')edge(X,y,544,91,amber,2)
+ });txt('图标是模型的自述判断，不代表最终对错',X,760,20,muted,540);
+ if(b>=4)txt(b>=5?'复查时，优先考虑疑点':'右侧系数表示可见程度',X,840,24,amber,530)
+ }else if(s===7){
+ let j=D.j,yes=D.checks.filter(v=>v[j][0]==='match').length,no=D.checks.filter(v=>v[j][0]==='mismatch').length;
+ txt(D.conditions[j],X,458,28,ink,525,600);
+ item(1,510,'已知判断','符合 '+yes+'  /  不符 '+no);
+ if(b>=2)txt('正反越均衡，区分度越高',X,639,22,muted);
+ D.weights.slice(0,2).forEach((w,i)=>{
+ let y=706+i*78;txt('条件 '+(i+1),X,y,20,ink,100);rect(X+100,y-7,325,14,'#324858',7);
+ let f=i===j?ease((u-3)/.8):1;
+ rect(X+100,y-7,325*(1+(w-1)*f)/2,14,i===j?amber:aqua,7);
+ if(i!==j||b>=4)txt(w.toFixed(2),X+535,y,22,ink,100,600,'right')})
+ }else if(s===8){
+ item(0,436,'C   等权核验','同一份证据');
+ if(b>=1)txt(D.C.slice(0,2).join(' 号     →     ')+' 号',X+20,558,28,ink,500);
+ if(b>=2)txt('条件区分度  ×  每一格的可见程度',X,638,22,amber);
+ item(3,684,'D   动态加权','重新排序');
+ if(b>=3)txt(D.D.slice(0,2).join(' 号     →     ')+' 号',X+20,818,28,aqua,500);
+ if(b>=4)txt(first===D.C[0]?'首位不变':'首位改变',X+540,818,22,muted,150,500,'right')
+ }else if(s<=10){
+ let v=s===9?fixed:sel;
+ item(0,430,'复查位置',v.label+' 号');
+ if(b>=1)txt(v.note,X,557,22,ink,540);
+ if(b>=2)txt(D.conditions[v.j],X,621,26,aqua,540,600);
+ item(3,670,'证据更新',word[v.before]+' → '+word[v.after]);
+ if(b>=4)txt(b>=5?'更新证据后，沿用同一评分规则':'正方形裁剪   /   每种方法一次',X,820,23,amber,540)
+ }else{
+ D.reviews.forEach((v,i)=>{
+ if(b>=i*2)txt((i?'E':'E_fixed')+'    看 '+v.label+' 号',X,450+i*154,24,muted);
+ item(i*2+1,483+i*154,'最后选择',v.final===null?'无匹配':v.final+' 号')
+ });
+ if(b>=4)txt('回到网页，揭晓标注',X,828,26,aqua,520,600)
+ }
+ rect(72,945,1776,3,'#243c4b');rect(72,945,1776*t/timeline.at(-1).end,3,aqua);
+ txt(r.line,960,997,20,ink,1700,500,'center');return errors
+}
+</script>
+<script>
+const screenCanvas=document.querySelector('canvas'),slider=document.querySelector('input'),btn=document.querySelector('button');
+let timer=0,start=0;
+window.seekTo=t=>{slider.value=t;document.querySelector('output').textContent=(+slider.value).toFixed(1)+' s';return frame(+slider.value)};
+function stop(){cancelAnimationFrame(timer);timer=0;btn.textContent='播放'}
+slider.oninput=()=>{stop();seekTo(+slider.value)};
+function tick(){let t=(performance.now()-start)/1000;seekTo(t);if(t>=+slider.max)stop();else timer=requestAnimationFrame(tick)}
+btn.disabled=true;slider.max=timeline.at(-1).end;
+window.ready=Promise.all((D.images||[]).map(src=>{let i=new Image();i.src=src;return i.decode().then(()=>i)})).then(images=>{
+ init(screenCanvas,(w,h)=>Object.assign(document.createElement('canvas'),{width:w,height:h}),images);
+ btn.disabled=false;seekTo(0);btn.onclick=()=>{if(timer)return stop();start=performance.now()-1000*(+slider.value>=+slider.max?0:+slider.value);btn.textContent='暂停';tick()}
+}).catch(e=>{btn.textContent='素材载入失败';throw e})
+</script></html>
