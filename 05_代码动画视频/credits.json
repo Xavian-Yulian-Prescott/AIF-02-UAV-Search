@@ -63,7 +63,7 @@
     {
       "role": "全片中文解说配音",
       "role_en": "AI VOICE NARRATION",
-      "credit": "Gemini TTS (Google AI Studio) [若切备用则同步更新]",
+      "credit": "CosyVoice2-0.5B (SiliconFlow)",
       "scope": "16 镜全 AI 中文科技纪录片旁白语音合成"
     }
   ],
