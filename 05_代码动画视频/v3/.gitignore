@@ -1,0 +1,7 @@
+audio/
+parts/
+qc/
+local-output-*/
+*.mp4
+*.wav
+无损音频/

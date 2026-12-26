@@ -1,6 +1,14 @@
-# M6 · 只多看一眼
+# M6 · 只多看一眼，应该看哪里？
 
-**当前放映版本由 myyy115922 交付，采用 M2 的冻结实测记录。**
+## v3 放映版 · 5 分 08 秒
+
+[全 AI 配音版 MP4](https://github.com/Xavian-Yulian-Prescott/AIF-02-UAV-Search/releases/download/m6-v3-308s/M6-v3-full.mp4) · [纯配乐版 MP4](https://github.com/Xavian-Yulian-Prescott/AIF-02-UAV-Search/releases/download/m6-v3-308s/M6-v3-score.mp4) · [完整离线放映包](https://github.com/Xavian-Yulian-Prescott/AIF-02-UAV-Search/releases/download/m6-v3-308s/M6-v3-offline.zip) · [复现工程](https://github.com/Xavian-Yulian-Prescott/AIF-02-UAV-Search/releases/download/m6-v3-308s/M6-v3-project.zip)
+
+课堂放映建议下载完整离线包。解压后双击 **本机试看.html**。可以按章节跳转，或在同一画面切换两条声轨。两版共用 18,480 帧画面，均含中文字幕。短时演示仍可使用下方的 88 秒版或 55 秒版。
+
+[分镜预览](v3/qc_v3_sheet.jpg) · [片尾署名](v3/片尾署名.jpg) · [数据和重建步骤](v3/README.md) · [交接回执](HANDOFF_M6.md) · [发布页](https://github.com/Xavian-Yulian-Prescott/AIF-02-UAV-Search/releases/tag/m6-v3-308s)
+
+## 88 秒与 55 秒实测版
 
 [88 秒完整演示](实测版/只多看一眼_88s.mp4) · [55 秒课堂版](实测版/只多看一眼_55s.mp4) · [分镜预览](实测版/实测版分镜.jpg) · [复现说明](实测版/README.md) · [交接回执](HANDOFF_M6.md)
 

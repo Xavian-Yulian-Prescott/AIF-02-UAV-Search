@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>只多看一眼，应该看哪里？ · 离线看片</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#06131b;color:#fffaf0;font:16px/1.55 'Microsoft YaHei',sans-serif}main{width:min(96vw, calc((100vh - 142px)*16/9),1680px);min-width:min(780px,96vw);margin:0 auto}
+header,nav,.rail,.actions,footer{display:flex;align-items:center}header{justify-content:space-between;padding:12px 0;gap:12px;flex-wrap:wrap}h1{font-size:clamp(16px,1.4vw,23px);margin:0;letter-spacing:.02em}h1 span{font:700 15px Consolas,monospace;color:#8ff6de;margin-right:18px}button,a{font:inherit;color:inherit;cursor:pointer;text-decoration:none;border:0;background:none;border-radius:4px}button{padding:7px 13px;font-size:14px;white-space:nowrap}button:hover,a:hover{color:#8ff6de}button[aria-pressed=true]{background:#91f4dc;color:#061a23;font-weight:700}button:focus-visible,a:focus-visible{outline:2px solid #f1d4ac;outline-offset:4px}.actions{border:1px solid #34454b;border-radius:6px;padding:3px}#stage{position:relative}#stage:fullscreen{background:#000;width:100vw;height:100vh;display:grid;place-items:center}#stage:fullscreen video{width:100%;height:100%;object-fit:contain;outline:none}#stage.idle{cursor:none}video{display:block;width:100%;aspect-ratio:16/9;background:black;outline:1px solid #1b333d}nav{justify-content:space-between;gap:10px;overflow:auto;border-bottom:1px solid #28414b;min-height:48px}.rail{flex-shrink:0;gap:3px}.rail button{padding-inline:7px;color:#afc3cc}.rail button.active{color:#8ff6de}.rail button:hover{color:white}time,#clock{font:14px Consolas,monospace}time{margin-right:6px;color:#82a1ac}#clock{white-space:nowrap}footer{justify-content:space-between;gap:7px;font-size:12px;color:#86a0ac;margin-top:6px}#warn:empty{display:none}#warn{color:#ffc492}footer a{margin-left:11px}
+@media(max-height:680px),(max-width:1000px){.rail button{padding-inline:6px;font-size:13px}.rail time{font-size:13px}#clock{display:none}}@media(max-width:790px){main{width:96vw}footer{align-items:start;flex-direction:column}h1 span{display:none}nav{min-height:43px}#clock{display:none}button{padding:5px 10px}}
+</style>
+<main>
+<header><h1><span>AIF–02　/　M6</span>只多看一眼，应该看哪里？</h1>
+<div class="actions" aria-label="切换声音"><button id="full" aria-pressed="true">配音完整版</button><button id="score" aria-pressed="false">纯配乐版</button></div></header>
+<div id="stage"><video id="player" preload="metadata" controls playsinline poster="开场.jpg" src="只多看一眼_308s_全AI完整版.mp4"></video></div>
+<nav aria-label="章节"><div id="rail" class="rail"></div><span id="clock">00:00 / 05:08</span></nav>
+<footer><span id="warn" role="status"></span><span>空格 播放或暂停　F 全屏　左右键 快进或后退 5 秒</span><span><a href="qc_v3_sheet.jpg">分镜预览</a><a href="无损音频/">无损音频</a></span></footer>
+</main>
+<script>
+const $=id=>document.getElementById(id),v=$('player'),warn=$('warn');
+let version=0,pending=null;
+const stage=$('stage');let timer=0;
+function hideControls(){
+ clearTimeout(timer);
+ if(!v.paused&&!v.ended){v.controls=false;stage.classList.add('idle')}
+}
+function showControls(){
+ clearTimeout(timer);v.controls=true;stage.classList.remove('idle');
+ if(!v.paused)timer=setTimeout(hideControls,1650)
+}
+stage.addEventListener('pointermove',showControls);
+stage.addEventListener('pointerleave',hideControls);
+v.addEventListener('click',()=>{if(!v.controls){v.pause();showControls()}});
+v.addEventListener('pause',showControls);
+v.addEventListener('playing',()=>{if(document.fullscreenElement===stage)hideControls();else showControls()});
+document.addEventListener('fullscreenchange',()=>document.fullscreenElement===stage?hideControls():showControls());
+const files=['只多看一眼_308s_全AI完整版.mp4','只多看一眼_308s_纯配乐备用版.mp4'];
+const chapters=[[0,'开场'],[27.5,'测试集'],[61.5,'弯道白车'],[125.5,'黄色公交'],[158,'红车'],[176,'反例'],[198.5,'统计'],[247,'误报'],[280.5,'片尾']];
+const clock=t=>String(Math.floor(t/60)).padStart(2,'0')+':'+String(Math.floor(t%60)).padStart(2,'0');
+function start(){v.play().catch(e=>{if(e.name!=='AbortError')warn.textContent='请点画面中的播放键'})}
+function jump(t){t=Math.min(307.96,Math.max(0,t));if(v.readyState)v.currentTime=t;else pending={t,play:true};start()}
+const btn=chapters.map(([sec,title])=>{
+ let b=document.createElement('button');b.innerHTML='<time>'+clock(sec)+'</time>'+title;
+ b.onclick=()=>{jump(sec);b.blur()};$('rail').appendChild(b);return b
+});
+function update(){let t=v.currentTime;
+ $('clock').textContent=clock(t)+' / 05:08';
+ btn.forEach((el,i)=>el.classList.toggle('active',t>=chapters[i][0]&&(!chapters[i+1]||t<chapters[i+1][0])));
+}
+function change(i){
+ if(i===version)return;version=i;warn.textContent='';
+ pending=pending||{t:v.currentTime,play:!v.paused};v.pause();v.src=files[i];
+ ['full','score'].forEach((k,n)=>$(k).setAttribute('aria-pressed',n===i));v.load()
+}
+v.addEventListener('loadedmetadata',()=>{if(pending){const {t,play}=pending;pending=null;v.currentTime=t;if(play)start()}update()});
+v.addEventListener('timeupdate',update);
+v.addEventListener('error',()=>warn.textContent='无法读取视频，请确认两个 MP4 与试看页放在一起');
+$('full').onclick=()=>{change(0);document.activeElement.blur()};$('score').onclick=()=>{change(1);document.activeElement.blur()};
+document.addEventListener('keydown',e=>{
+ if(e.altKey||e.metaKey||e.ctrlKey)return;
+ if(e.code==='Space'&&e.target.tagName!=='BUTTON'){e.preventDefault();v.paused?start():v.pause()}
+ if(e.code==='KeyF'){e.preventDefault();document.fullscreenElement?document.exitFullscreen():stage.requestFullscreen()}
+ if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();jump(v.currentTime+(e.key==='ArrowLeft'?-5:5))}
+});
+update();
+</script>
+</html>
