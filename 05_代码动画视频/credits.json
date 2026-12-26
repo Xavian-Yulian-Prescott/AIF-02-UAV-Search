@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "status": "draft_editable_before_render",
-  "note": "渲染前可直接修改本文件中的所有职务与名称，无需改动动画源码。带 [待确认] 标记的条目请与队友核实具体模型名后替换。",
+  "status": "released_v3_308s",
+  "note": "片尾按本文件中的职务、名称与工作内容生成。",
   "title": "制作委员会",
   "subtitle": "PRODUCTION COMMITTEE · ALL-AI WORKFLOW",
   "intro_caption": "本片从数据清洗、实验评测、程序渲染到配乐与解说，全程由以下 AI 协作完成",
@@ -31,9 +31,9 @@
       "scope": "v2 等预算复查协议、策略引擎、文献综述与计划书初稿"
     },
     {
-      "role": "M4 叙事与分镜编剧",
+      "role": "M4  叙事与分镜",
       "role_en": "STORYBOARD & SCRIPT LEAD",
-      "credit": "[待确认：ANANLIULIU 所用模型]",
+      "credit": "Qwen4-Max",
       "scope": "课堂展示大纲、多时长口播底稿与视觉配色门控规范"
     },
     {

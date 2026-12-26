@@ -1,0 +1,400 @@
+{
+  "run_id": "sf_qwen3vl32b_v2_20261225",
+  "source_sha256": "cb7359fb40f2fff4c429d2a62ae5a391273488ce95cb3f78b96ae43c0d791c74",
+  "vision": {
+    "scales": [
+      [
+        20,
+        35
+      ],
+      [
+        83,
+        125
+      ],
+      [
+        30,
+        40
+      ]
+    ],
+    "covered": 133,
+    "wrong": [
+      25,
+      46
+    ],
+    "none": 8,
+    "veto": 7,
+    "errors": 11,
+    "same": 169,
+    "reviews": 184,
+    "false": [
+      24,
+      17
+    ]
+  },
+  "shots": 17,
+  "subtitles": 96,
+  "mix": {
+    "source": "b53ff4e1fa53ae4c1ae862eced0cfc22ec3e0d4482ea55b8d6099e2437e9209e",
+    "music_input": {
+      "lufs": -14.0,
+      "peak_dbtp": 0.1
+    },
+    "nominal_bpm": 120,
+    "crossfades_sec": [
+      [
+        176.08,
+        178.08
+      ],
+      [
+        268.08,
+        270.08
+      ]
+    ],
+    "duck_db": -13,
+    "silence": [
+      175.2,
+      176.0
+    ],
+    "vo": [
+      {
+        "id": "S01",
+        "gain_db": -1.9000000000000004,
+        "start_sample": 120000,
+        "samples": 351086
+      },
+      {
+        "id": "S02",
+        "gain_db": -1.8000000000000007,
+        "start_sample": 542400,
+        "samples": 708441
+      },
+      {
+        "id": "S03",
+        "gain_db": -2.3000000000000007,
+        "start_sample": 1334400,
+        "samples": 769881
+      },
+      {
+        "id": "S04",
+        "gain_db": -3.0,
+        "start_sample": 2150400,
+        "samples": 734773
+      },
+      {
+        "id": "S05",
+        "gain_db": -1.6999999999999993,
+        "start_sample": 2966400,
+        "samples": 911569
+      },
+      {
+        "id": "S06",
+        "gain_db": -3.4000000000000004,
+        "start_sample": 3950400,
+        "samples": 904046
+      },
+      {
+        "id": "S07",
+        "gain_db": -2.6999999999999993,
+        "start_sample": 4934400,
+        "samples": 969248
+      },
+      {
+        "id": "S08",
+        "gain_db": -2.4000000000000004,
+        "start_sample": 6043200,
+        "samples": 904046
+      },
+      {
+        "id": "S09",
+        "gain_db": -2.5,
+        "start_sample": 7022400,
+        "samples": 489013
+      },
+      {
+        "id": "S10",
+        "gain_db": -2.4000000000000004,
+        "start_sample": 7598400,
+        "samples": 784928
+      },
+      {
+        "id": "S11",
+        "gain_db": -2.9000000000000004,
+        "start_sample": 8486400,
+        "samples": 946678
+      },
+      {
+        "id": "S12",
+        "gain_db": -2.1999999999999993,
+        "start_sample": 9547200,
+        "samples": 1207485
+      },
+      {
+        "id": "S13",
+        "gain_db": -2.1999999999999993,
+        "start_sample": 10814400,
+        "samples": 980533
+      },
+      {
+        "id": "S14",
+        "gain_db": -2.8000000000000007,
+        "start_sample": 11870400,
+        "samples": 846368
+      },
+      {
+        "id": "S15",
+        "gain_db": -1.9000000000000004,
+        "start_sample": 12806400,
+        "samples": 581800
+      },
+      {
+        "id": "S16",
+        "gain_db": -1.5,
+        "start_sample": 13488000,
+        "samples": 562992
+      }
+    ],
+    "speech": {
+      "lufs": -16.0,
+      "peak_dbtp": -2.1
+    },
+    "full": {
+      "lufs": -16.1,
+      "peak_dbtp": -1.8
+    },
+    "score": {
+      "lufs": -16.8,
+      "peak_dbtp": -2.6
+    },
+    "sfx": {
+      "lufs": -36.7,
+      "peak_dbtp": -15.2
+    }
+  },
+  "encoded": [
+    {
+      "name": "只多看一眼_308s_全AI完整版.mp4",
+      "sha256": "7fef627b9972604e249b5b7f8a781b4e91d777a2122360a77dfea70caff0eb96",
+      "h264": "SHA256=38dbd5bb5f309cc690400824c026cc55672d0f0d2d181965b504d6adf2c3c3bd",
+      "metadata": {
+        "streams": [
+          {
+            "codec_name": "h264",
+            "codec_type": "video",
+            "width": 1920,
+            "height": 1080,
+            "pix_fmt": "yuv420p",
+            "color_space": "bt709",
+            "r_frame_rate": "60/1",
+            "start_time": "0.000000",
+            "duration": "308.000000",
+            "bit_rate": "3303757",
+            "nb_frames": "18480"
+          },
+          {
+            "codec_name": "aac",
+            "codec_type": "audio",
+            "sample_rate": "48000",
+            "channels": 2,
+            "r_frame_rate": "0/0",
+            "start_time": "0.000000",
+            "duration": "308.000000",
+            "bit_rate": "254872",
+            "nb_frames": "14439"
+          }
+        ],
+        "format": {
+          "duration": "308.000000",
+          "size": "137486014"
+        }
+      },
+      "pcm_correlation": 0.9999964237213135
+    },
+    {
+      "name": "只多看一眼_308s_纯配乐备用版.mp4",
+      "sha256": "b4c203a0ece60029cf163ade9af74dc010d99c4518d47fe971a4e68479a9cd98",
+      "h264": "SHA256=38dbd5bb5f309cc690400824c026cc55672d0f0d2d181965b504d6adf2c3c3bd",
+      "metadata": {
+        "streams": [
+          {
+            "codec_name": "h264",
+            "codec_type": "video",
+            "width": 1920,
+            "height": 1080,
+            "pix_fmt": "yuv420p",
+            "color_space": "bt709",
+            "r_frame_rate": "60/1",
+            "start_time": "0.000000",
+            "duration": "308.000000",
+            "bit_rate": "3303757",
+            "nb_frames": "18480"
+          },
+          {
+            "codec_name": "aac",
+            "codec_type": "audio",
+            "sample_rate": "48000",
+            "channels": 2,
+            "r_frame_rate": "0/0",
+            "start_time": "0.000000",
+            "duration": "308.000000",
+            "bit_rate": "254657",
+            "nb_frames": "14439"
+          }
+        ],
+        "format": {
+          "duration": "308.000000",
+          "size": "137477757"
+        }
+      },
+      "pcm_correlation": 0.9999499320983887
+    }
+  ],
+  "bounds": [
+    {
+      "a": 0,
+      "b": 61.5,
+      "mode": "master",
+      "elapsed": 73.756,
+      "warnings": []
+    },
+    {
+      "a": 61.5,
+      "b": 125.5,
+      "mode": "master",
+      "elapsed": 62.784,
+      "warnings": []
+    },
+    {
+      "a": 125.5,
+      "b": 198.5,
+      "mode": "master",
+      "elapsed": 114.651,
+      "warnings": []
+    },
+    {
+      "a": 198.5,
+      "b": 280.5,
+      "mode": "master",
+      "elapsed": 114.097,
+      "warnings": []
+    },
+    {
+      "a": 280.5,
+      "b": 308,
+      "mode": "master",
+      "elapsed": 22.711,
+      "warnings": []
+    }
+  ],
+  "speech_sync": [
+    {
+      "id": "S01",
+      "cue": 2.5,
+      "offset_samples": 0,
+      "corr": 0.9884
+    },
+    {
+      "id": "S02",
+      "cue": 11.3,
+      "offset_samples": 0,
+      "corr": 0.9834
+    },
+    {
+      "id": "S03",
+      "cue": 27.8,
+      "offset_samples": 0,
+      "corr": 0.9758
+    },
+    {
+      "id": "S04",
+      "cue": 44.8,
+      "offset_samples": 0,
+      "corr": 0.9762
+    },
+    {
+      "id": "S05",
+      "cue": 61.8,
+      "offset_samples": 0,
+      "corr": 0.9735
+    },
+    {
+      "id": "S06",
+      "cue": 82.3,
+      "offset_samples": 0,
+      "corr": 0.9674
+    },
+    {
+      "id": "S07",
+      "cue": 102.8,
+      "offset_samples": 0,
+      "corr": 0.9662
+    },
+    {
+      "id": "S08",
+      "cue": 125.9,
+      "offset_samples": 0,
+      "corr": 0.9637
+    },
+    {
+      "id": "S09",
+      "cue": 146.3,
+      "offset_samples": 0,
+      "corr": 0.9737
+    },
+    {
+      "id": "S10",
+      "cue": 158.3,
+      "offset_samples": 0,
+      "corr": 0.9642
+    },
+    {
+      "id": "S11",
+      "cue": 176.8,
+      "offset_samples": 0,
+      "corr": 0.9911
+    },
+    {
+      "id": "S12",
+      "cue": 198.9,
+      "offset_samples": 0,
+      "corr": 0.9772
+    },
+    {
+      "id": "S13",
+      "cue": 225.3,
+      "offset_samples": 0,
+      "corr": 0.9707
+    },
+    {
+      "id": "S14",
+      "cue": 247.3,
+      "offset_samples": 0,
+      "corr": 0.9644
+    },
+    {
+      "id": "S15",
+      "cue": 266.8,
+      "offset_samples": 0,
+      "corr": 0.9665
+    },
+    {
+      "id": "S16",
+      "cue": 281.0,
+      "offset_samples": 0,
+      "corr": 0.9788
+    }
+  ],
+  "credit_update": {
+    "label": "Qwen4-Max",
+    "module": "M4",
+    "seconds": [
+      294,
+      308
+    ],
+    "checked_prefix_frames": 16830,
+    "audio_streams": {
+      "只多看一眼_308s_全AI完整版.mp4": "SHA256=5c49c0c29b6f9444d06201eb2c1ad03bb0be39531553fa4bed4e7cf259e04c7b",
+      "只多看一眼_308s_纯配乐备用版.mp4": "SHA256=c89377ceaa43b53a6ded8238df4b700caf3b98db1d411b45a4c8765b34f00a66"
+    },
+    "video_prefix": "SHA256=66a764af6dd86fa82a32646fe03ab3937a0cc2ea61df14282f854bce46efb3b3"
+  }
+}

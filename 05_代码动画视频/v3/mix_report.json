@@ -1,0 +1,137 @@
+{
+  "source": "b53ff4e1fa53ae4c1ae862eced0cfc22ec3e0d4482ea55b8d6099e2437e9209e",
+  "music_input": {
+    "lufs": -14.0,
+    "peak_dbtp": 0.1
+  },
+  "nominal_bpm": 120,
+  "crossfades_sec": [
+    [
+      176.08,
+      178.08
+    ],
+    [
+      268.08,
+      270.08
+    ]
+  ],
+  "duck_db": -13,
+  "silence": [
+    175.2,
+    176.0
+  ],
+  "vo": [
+    {
+      "id": "S01",
+      "gain_db": -1.9000000000000004,
+      "start_sample": 120000,
+      "samples": 351086
+    },
+    {
+      "id": "S02",
+      "gain_db": -1.8000000000000007,
+      "start_sample": 542400,
+      "samples": 708441
+    },
+    {
+      "id": "S03",
+      "gain_db": -2.3000000000000007,
+      "start_sample": 1334400,
+      "samples": 769881
+    },
+    {
+      "id": "S04",
+      "gain_db": -3.0,
+      "start_sample": 2150400,
+      "samples": 734773
+    },
+    {
+      "id": "S05",
+      "gain_db": -1.6999999999999993,
+      "start_sample": 2966400,
+      "samples": 911569
+    },
+    {
+      "id": "S06",
+      "gain_db": -3.4000000000000004,
+      "start_sample": 3950400,
+      "samples": 904046
+    },
+    {
+      "id": "S07",
+      "gain_db": -2.6999999999999993,
+      "start_sample": 4934400,
+      "samples": 969248
+    },
+    {
+      "id": "S08",
+      "gain_db": -2.4000000000000004,
+      "start_sample": 6043200,
+      "samples": 904046
+    },
+    {
+      "id": "S09",
+      "gain_db": -2.5,
+      "start_sample": 7022400,
+      "samples": 489013
+    },
+    {
+      "id": "S10",
+      "gain_db": -2.4000000000000004,
+      "start_sample": 7598400,
+      "samples": 784928
+    },
+    {
+      "id": "S11",
+      "gain_db": -2.9000000000000004,
+      "start_sample": 8486400,
+      "samples": 946678
+    },
+    {
+      "id": "S12",
+      "gain_db": -2.1999999999999993,
+      "start_sample": 9547200,
+      "samples": 1207485
+    },
+    {
+      "id": "S13",
+      "gain_db": -2.1999999999999993,
+      "start_sample": 10814400,
+      "samples": 980533
+    },
+    {
+      "id": "S14",
+      "gain_db": -2.8000000000000007,
+      "start_sample": 11870400,
+      "samples": 846368
+    },
+    {
+      "id": "S15",
+      "gain_db": -1.9000000000000004,
+      "start_sample": 12806400,
+      "samples": 581800
+    },
+    {
+      "id": "S16",
+      "gain_db": -1.5,
+      "start_sample": 13488000,
+      "samples": 562992
+    }
+  ],
+  "speech": {
+    "lufs": -16.0,
+    "peak_dbtp": -2.1
+  },
+  "full": {
+    "lufs": -16.1,
+    "peak_dbtp": -1.8
+  },
+  "score": {
+    "lufs": -16.8,
+    "peak_dbtp": -2.6
+  },
+  "sfx": {
+    "lufs": -36.7,
+    "peak_dbtp": -15.2
+  }
+}
